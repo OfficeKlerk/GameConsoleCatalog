@@ -49,43 +49,6 @@ GameConsoleCatalog/
 
 Архитектура следует принципу разделения слоёв: **Api** (контроллеры) → **Model** (доменная логика и интерфейс репозитория) → **Rdb/Stub** (реализация хранилища), что позволяет легко подменять источник данных через DI.
 
-## Требования
-
-- [.NET SDK 8.0+](https://dotnet.microsoft.com/download)
-- SQL Server (LocalDB, Express или полная версия)
-
-## Быстрый старт
-
-1. Клонируйте репозиторий:
-
-   ```bash
-   git clone <repository-url>
-   cd GameConsoleCatalogWithDB
-   ```
-
-2. Настройте строку подключения к БД в `GameConsoleCatalog/appsettings.json`:
-
-   ```json
-   "ConnectionStrings": {
-     "LocalDbConnection": "Data Source=.\\SQLEXPRESS; Initial Catalog=game_console_db; Integrated Security=SSPI; TrustServerCertificate=True;"
-   }
-   ```
-
-3. Примените миграции для создания базы данных:
-
-   ```bash
-   cd GameConsoleCatalog
-   dotnet ef database update
-   ```
-
-4. Запустите приложение:
-
-   ```bash
-   dotnet run
-   ```
-
-Сервер по умолчанию поднимается на `http://localhost:8080`.
-
 ## API
 
 | Метод  | Маршрут                  | Описание                              |
